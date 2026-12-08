@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Landing screen: logo on the left, the three entry buttons on the right,
+     both sitting inside one rounded card (.auth-shell in prisma-layout.css). -->
+<HBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="AccPrisma.LandingController"
+      styleClass="screen" alignment="CENTER">
+    <HBox styleClass="auth-shell" alignment="CENTER" spacing="90" maxWidth="1200" maxHeight="680">
+        <ImageView fx:id="logoView" fitWidth="420" fitHeight="420" preserveRatio="true" />
+        <VBox spacing="18" alignment="CENTER" prefWidth="480">
+            <Button fx:id="facultyButton" text="Continue as Faculty" onAction="#onFaculty"
+                    styleClass="landing-button" maxWidth="Infinity"/>
+            <Button fx:id="studentButton" text="Continue as Student" onAction="#onStudent"
+                    styleClass="landing-button" maxWidth="Infinity"/>
+            <Button fx:id="createButton" text="Create Account" onAction="#onCreateAccount"
+                    styleClass="landing-button, landing-button-alt" maxWidth="Infinity"/>
+        </VBox>
+    </HBox>
+</HBox>

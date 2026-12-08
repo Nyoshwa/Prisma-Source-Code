@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+           fx:controller="AccPrisma.TakeAssessmentController" styleClass="page">
+
+    <VBox fx:id="startScreen" spacing="8" alignment="CENTER">
+        <padding><Insets top="8" right="8" bottom="8" left="8"/></padding>
+        <Label text="Take Assessment" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+        <Label text="Choose an assessment:"/>
+        <ComboBox fx:id="assessmentCombo"/>
+        <Label fx:id="detailsLabel"/>
+        <Label text="Once started, you can't leave this screen until you submit or time runs out." textFill="DARKRED" wrapText="true" textAlignment="CENTER"/>
+        <Button text="Start Assessment" onAction="#onStart"/>
+    </VBox>
+
+    <BorderPane fx:id="quizScreen" visible="false" managed="false">
+        <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+        <top>
+            <BorderPane>
+                <left><Label fx:id="titleLabel" style="-fx-font-size: 22px; -fx-font-weight: bold;"/></left>
+                <center>
+                    <VBox spacing="4">
+                        <BorderPane.margin><Insets left="40" right="40"/></BorderPane.margin>
+                        <Label fx:id="progressLabel"/>
+                        <ProgressBar fx:id="progressBar" prefWidth="300" maxWidth="Infinity"/>
+                    </VBox>
+                </center>
+                <right><Label fx:id="timeLabel"/></right>
+            </BorderPane>
+        </top>
+        <center>
+            <ScrollPane fitToWidth="true">
+                <VBox spacing="10">
+                    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+                    <TextArea fx:id="passageArea" editable="false" wrapText="true" prefRowCount="6"/>
+                    <Label fx:id="questionLabel" style="-fx-font-size: 18px; -fx-font-weight: bold;" wrapText="true"/>
+                    <RadioButton fx:id="choiceA"/>
+                    <RadioButton fx:id="choiceB"/>
+                    <RadioButton fx:id="choiceC"/>
+                    <RadioButton fx:id="choiceD"/>
+                </VBox>
+            </ScrollPane>
+        </center>
+        <bottom>
+            <BorderPane>
+                <left><Button fx:id="previousButton" text="&#8592; Previous" onAction="#onPrevious"/></left>
+                <right><Button fx:id="nextButton" text="Next &#8594;" onAction="#onNext"/></right>
+            </BorderPane>
+        </bottom>
+    </BorderPane>
+</StackPane>

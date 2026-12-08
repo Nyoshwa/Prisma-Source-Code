@@ -1,0 +1,8 @@
+esmi|Main Idea: The Importance of Sleep|Oct 27, 2026 11:31 PM|1|1|1|Main Idea|1|1|1
+ben|Reading Comprehension 3|Oct 29, 2026 1:21 PM|1|3|2|Inference|1|1|Main Idea|0|2|010
+ana|Reading Comprehension 3|Oct 29, 2026 1:21 PM|1|3|2|Inference|0|1|Main Idea|1|2|100
+esmi|Reading Comprehension 3|Nov 25, 2026 8:11 PM|1|3|2|Inference|0|1|Main Idea|1|2|001
+esmi|Reading Comprehension 3|Nov 27, 2026 10:05 AM|3|3|2|Inference|1|1|Main Idea|2|2|111
+esmi|Reading Comprehension 3|Nov 28, 2026 9:51 PM|2|3|2|Inference|1|1|Main Idea|1|2|110
+esmi|Main Idea: The Importance of Sleep|Dec 7, 2026 9:15 PM|1|1|1|Main Idea|1|1|1
+esmi|Reading Comprehension 3|Dec 7, 2026 9:16 PM|2|3|2|Inference|1|1|Main Idea|1|2|110

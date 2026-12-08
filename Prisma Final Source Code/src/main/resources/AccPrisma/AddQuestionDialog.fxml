@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<GridPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+          fx:controller="AccPrisma.AddQuestionDialogController"
+          hgap="8" vgap="8">
+    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+    <Label text="Question" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+    <TextField fx:id="questionField" GridPane.rowIndex="0" GridPane.columnIndex="1" GridPane.columnSpan="2"/>
+
+    <Label text="Choice A" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+    <TextField fx:id="choiceFieldA" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+    <RadioButton fx:id="correctA" text="Correct" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+
+    <Label text="Choice B" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+    <TextField fx:id="choiceFieldB" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+    <RadioButton fx:id="correctB" text="Correct" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+
+    <Label text="Choice C" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+    <TextField fx:id="choiceFieldC" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+    <RadioButton fx:id="correctC" text="Correct" GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+
+    <Label text="Choice D" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+    <TextField fx:id="choiceFieldD" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+    <RadioButton fx:id="correctD" text="Correct" GridPane.rowIndex="4" GridPane.columnIndex="2"/>
+
+    <Label text="Competency" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+    <ComboBox fx:id="competencyCombo" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT" GridPane.rowIndex="6" GridPane.columnIndex="0" GridPane.columnSpan="3">
+        <Button text="Cancel" onAction="#onCancel"/>
+        <Button text="Add" onAction="#onAdd"/>
+    </HBox>
+</GridPane>

@@ -1,0 +1,209 @@
+/* ==========================================================================
+   PRISMA - prisma-layout.css   (2 of 3)
+   Screens and page shells, styled after the final GUI mockups:
+     - Landing / Login / Register : dark palette background + one rounded white card
+     - Sidebar (teacher + student) : Prussian-to-Ink panel, PRISMA brand + menu button,
+                                     icon navigation, yellow active page, user card
+     - Content area                : light background, titles, stat cards, panels
+   Palette: Ink Black #000814, Prussian Blue #001D3D, Regal Navy #003566,
+            School Bus Yellow #FFC300, Gold #FFD60A
+   ========================================================================== */
+
+/* ---------- Landing / Login / Register ---------- */
+.screen {
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #000814 0%, #001D3D 55%, #003566 100%);
+    -fx-padding: 40;
+}
+.auth-shell, .auth-card {
+    -fx-background-color: white;
+    -fx-background-radius: 28;
+    -fx-border-color: -prisma-yellow transparent transparent transparent;
+    -fx-border-width: 6 0 0 0;
+    -fx-border-radius: 28 28 0 0;
+    -fx-padding: 40 56 40 56;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.45), 40, 0, 0, 12);
+}
+.auth-card { -fx-padding: 28 36 28 36; }
+
+.form-title { -fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: -prisma-prussian; -fx-padding: 0 0 14 0; }
+.field-label { -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: -prisma-navy; -fx-padding: 8 0 0 2; }
+.auth-shell .text-field, .auth-shell .password-field,
+.auth-card .text-field, .auth-card .password-field,
+.auth-card .combo-box-base { -fx-pref-width: 440px; -fx-pref-height: 48px; -fx-background-color: #EEF2F7; -fx-border-color: transparent; }
+.auth-shell .text-field:focused, .auth-shell .password-field:focused,
+.auth-card .text-field:focused, .auth-card .password-field:focused { -fx-background-color: white; -fx-border-color: -prisma-yellow; }
+
+/* the three big landing buttons */
+.landing-button {
+    -fx-background-color: #EEF2F7;
+    -fx-background-radius: 14;
+    -fx-text-fill: -prisma-prussian;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-pref-height: 80px;
+    -fx-graphic-text-gap: 18;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 26 0 26;
+}
+.landing-button .icon { -fx-fill: -prisma-navy; }
+.landing-button:hover { -fx-background-color: -prisma-yellow; -fx-text-fill: -prisma-ink; }
+.landing-button:hover .icon { -fx-fill: -prisma-ink; }
+.landing-button-alt { -fx-background-color: -prisma-navy; -fx-text-fill: white; }
+.landing-button-alt .icon { -fx-fill: -prisma-yellow; }
+
+.primary-wide { -fx-pref-width: 190px; -fx-pref-height: 44px; -fx-font-weight: bold; }
+.secondary-button {
+    -fx-background-color: transparent;
+    -fx-border-color: -prisma-navy;
+    -fx-border-radius: 8;
+    -fx-text-fill: -prisma-navy;
+    -fx-pref-height: 44px;
+}
+.secondary-button:hover { -fx-background-color: -prisma-tint; -fx-border-color: -prisma-yellow; -fx-text-fill: -prisma-ink; }
+
+/* ---------- Icons ---------- */
+.icon { -fx-fill: -prisma-navy; }
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+    -fx-background-color: linear-gradient(from 0% 0% to 0% 100%, #001D3D 0%, #000814 100%);
+    -fx-border-color: transparent -prisma-yellow transparent transparent;
+    -fx-border-width: 0 3 0 0;
+    -fx-pref-width: 262px;
+    -fx-min-width: 262px;
+    -fx-padding: 22 14 18 14;
+}
+.sidebar.compact { -fx-pref-width: 86px; -fx-min-width: 86px; -fx-padding: 22 10 18 10; }
+.sidebar-header { -fx-padding: 0 4 22 8; }
+.sidebar.compact .sidebar-header { -fx-alignment: CENTER; -fx-padding: 0 0 22 0; }
+.brand { -fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: -prisma-yellow; }
+
+.icon-button { -fx-background-color: transparent; -fx-padding: 4; -fx-background-radius: 8; }
+.icon-button .icon { -fx-fill: white; }
+.icon-button:hover { -fx-background-color: rgba(255, 255, 255, 0.12); }
+.icon-button:hover .icon { -fx-fill: -prisma-yellow; }
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #CBD7E6;
+    -fx-font-size: 14px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 13 16 13 16;
+    -fx-background-radius: 12;
+}
+.nav-button .icon { -fx-fill: #CBD7E6; }
+.nav-button:hover { -fx-background-color: rgba(255, 255, 255, 0.10); -fx-text-fill: white; }
+.nav-button:hover .icon { -fx-fill: white; }
+.nav-button:armed { -fx-background-color: -prisma-gold; -fx-text-fill: -prisma-ink; }
+.nav-button.active, .nav-button.active:hover { -fx-background-color: -prisma-yellow; -fx-text-fill: -prisma-ink; }
+.nav-button.active .icon, .nav-button.active:hover .icon { -fx-fill: -prisma-ink; }
+.sidebar.compact .nav-button { -fx-alignment: CENTER; -fx-padding: 13 0 13 0; }
+
+.user-card {
+    -fx-background-color: rgba(255, 255, 255, 0.08);
+    -fx-background-radius: 14;
+    -fx-padding: 12 14 12 14;
+}
+.sidebar.compact .user-card { -fx-alignment: CENTER; -fx-padding: 10 0 10 0; }
+.user-name { -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; }
+.user-role { -fx-text-fill: -prisma-yellow; -fx-font-size: 12px; }
+.avatar-circle { -fx-fill: -prisma-yellow; }
+.avatar-icon { -fx-fill: -prisma-ink; }
+
+#bellHolder { -fx-background-color: transparent; }
+
+/* ---------- Content area ---------- */
+#contentPane { -fx-background-color: -prisma-bg; }
+/* "page" is added to every screen by the dashboard controllers (showNode) and by CreateAssessment.fxml.
+   (JavaFX layout panes have no built-in .vbox / .border-pane style classes, so the old
+   structural selectors never matched - these explicit classes are what actually works.) */
+.page { -fx-padding: 28; -fx-spacing: 16; }
+
+.page-title    { -fx-text-fill: -prisma-prussian; }
+.page-subtitle { -fx-text-fill: -prisma-muted; -fx-font-size: 13px; }
+.muted         { -fx-text-fill: -prisma-muted; }
+
+/* ---------- Stat cards and panels ---------- */
+.card, .stat-card {
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-border-color: -prisma-line -prisma-line -prisma-line -prisma-yellow;
+    -fx-border-width: 1 1 1 5;
+    -fx-border-radius: 14;
+    -fx-padding: 18;
+    -fx-spacing: 8;
+    -fx-effect: dropshadow(gaussian, rgba(0, 29, 61, 0.08), 14, 0, 0, 3);
+}
+.stat-card { -fx-padding: 16 20 16 20; -fx-pref-width: 200px; }
+.stat-card .icon { -fx-fill: -prisma-navy; }
+.stat-label { -fx-text-fill: -prisma-muted; -fx-font-size: 13px; }
+.stat-value { -fx-text-fill: -prisma-prussian; }
+
+/* ---------- Create Assessment ---------- */
+.form-card {
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-padding: 24;
+    -fx-hgap: 14;
+    -fx-vgap: 12;
+    -fx-effect: dropshadow(gaussian, rgba(0, 29, 61, 0.08), 14, 0, 0, 3);
+}
+.form-card .label { -fx-font-weight: bold; -fx-text-fill: -prisma-prussian; }
+.form-card .combo-box-base { -fx-max-width: 10000px; }
+.action-row { -fx-padding: 14 0 0 0; }
+
+/* ---------- Take Assessment ---------- */
+#startScreen {
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-border-color: -prisma-yellow transparent transparent transparent;
+    -fx-border-width: 5 0 0 0;
+    -fx-border-radius: 14 14 0 0;
+    -fx-padding: 36;
+    -fx-spacing: 12;
+    -fx-max-width: 640px;
+    -fx-max-height: 420px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 29, 61, 0.12), 20, 0, 0, 4);
+}
+#quizScreen {
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-padding: 24;
+    -fx-effect: dropshadow(gaussian, rgba(0, 29, 61, 0.10), 18, 0, 0, 3);
+}
+#timeLabel {
+    -fx-min-width: 150px;
+    -fx-alignment: CENTER;
+    -fx-background-color: -prisma-tint;
+    -fx-background-radius: 18;
+    -fx-border-color: -prisma-yellow;
+    -fx-border-width: 2;
+    -fx-border-radius: 18;
+    -fx-padding: 6 16 6 16;
+    -fx-text-fill: -prisma-ink;
+}
+#progressBar { -fx-pref-width: 360px; -fx-max-width: 10000px; }
+#passageArea .content { -fx-background-color: #F8FAFD; }
+
+#choiceA, #choiceB, #choiceC, #choiceD {
+    -fx-background-color: #F8FAFD;
+    -fx-background-radius: 10;
+    -fx-border-color: -prisma-line;
+    -fx-border-radius: 10;
+    -fx-padding: 12 16 12 16;
+    -fx-max-width: 9999px;
+    -fx-cursor: hand;
+}
+#choiceA:hover, #choiceB:hover, #choiceC:hover, #choiceD:hover { -fx-border-color: -prisma-navy; }
+#choiceA:selected, #choiceB:selected, #choiceC:selected, #choiceD:selected {
+    -fx-background-color: -prisma-tint;
+    -fx-border-color: -prisma-yellow;
+    -fx-border-width: 2;
+}
+
+/* ---------- My Results cards ---------- */
+.badge { -fx-padding: 4 14 4 14; -fx-background-radius: 20; -fx-font-size: 12px; -fx-font-weight: bold; }
+.badge-pass { -fx-background-color: #DDF5E3; -fx-text-fill: #1B6B35; }
+.badge-review { -fx-background-color: #FFF0B3; -fx-text-fill: #7A5B00; }
+.chip { -fx-background-color: #E6EDF6; -fx-text-fill: -prisma-navy; -fx-background-radius: 20; -fx-padding: 4 12 4 12; -fx-font-size: 12px; }
+.transparent-scroll, .transparent-scroll > .viewport { -fx-background-color: transparent; -fx-background: transparent; }

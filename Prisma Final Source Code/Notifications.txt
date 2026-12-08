@@ -1,0 +1,5 @@
+f2268929-1788-4d39-9285-664c13474b7b|ana|NEW_ASSESSMENT|New assessment: Title|1 question(s), 30 minute(s). Open Take Assessment to start it.|Dec 7, 2026 9:13 PM|0
+adfae923-2e36-4ffe-8ed4-11823abf65a9|esmi|NEW_ASSESSMENT|New assessment: Title|1 question(s), 30 minute(s). Open Take Assessment to start it.|Dec 7, 2026 9:13 PM|0
+258f6dea-3615-4b20-818d-fd97189699e4|esmi|RESULT|Result: Main Idea: The Importance of Sleep|You scored 1/1 (100%). No competency gaps found. Compared with your previous attempt: +34%.|Dec 7, 2026 9:15 PM|0
+4d989472-2cc1-47f6-8dee-8cdac882473f|esmi|RESULT|Result: Reading Comprehension 3|You scored 2/3 (66%). Competency gaps (below 70%): Main Idea. Compared with your previous attempt: -34%.|Dec 7, 2026 9:16 PM|0
+2005adff-9954-431d-9f18-294b1908eda0|ben|NEW_ASSESSMENT|New assessment: Title|1 question(s), 30 minute(s). Open Take Assessment to start it.|Dec 7, 2026 9:13 PM|0

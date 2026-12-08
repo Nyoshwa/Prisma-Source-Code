@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="AccPrisma.CreateAssessmentController"
+            styleClass="page">
+    <top>
+        <Label text="Create Assessment" styleClass="page-title" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+    </top>
+    <center>
+        <GridPane styleClass="form-card" hgap="8" vgap="8">
+            <columnConstraints>
+                <ColumnConstraints minWidth="210" prefWidth="210"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+            <Label text="Title*" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="titleField" GridPane.rowIndex="0" GridPane.columnIndex="1" GridPane.columnSpan="2"/>
+
+            <Label text="Description (optional)" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextArea fx:id="descriptionArea" prefRowCount="3" wrapText="true" GridPane.rowIndex="1" GridPane.columnIndex="1" GridPane.columnSpan="2"/>
+
+            <Label text="Reading Passage*" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextArea fx:id="passageArea" prefRowCount="4" wrapText="true" GridPane.rowIndex="2" GridPane.columnIndex="1" GridPane.columnSpan="2"/>
+
+            <Label text="Reading Competency" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="competencyCombo" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+            <Label text="Grade Level" GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+
+            <Label text="Time Limit (minutes)" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+            <TextField fx:id="timeLimitField" text="60" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+            <ComboBox fx:id="gradeLevelCombo" GridPane.rowIndex="4" GridPane.columnIndex="2"/>
+
+            <Button text="+ Add Questions" onAction="#onAddQuestion" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+
+            <Label fx:id="questionCountLabel" text="Questions added: 0 (stored in a resizable list)" GridPane.rowIndex="6" GridPane.columnIndex="0" GridPane.columnSpan="3"/>
+
+            <ListView fx:id="questionList" prefHeight="150" GridPane.rowIndex="7" GridPane.columnIndex="0" GridPane.columnSpan="3"/>
+        </GridPane>
+    </center>
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_RIGHT" styleClass="action-row">
+            <padding><Insets top="10"/></padding>
+            <Button text="Cancel" onAction="#onCancel"/>
+            <Button text="Save Assessment" onAction="#onSave"/>
+        </HBox>
+    </bottom>
+</BorderPane>

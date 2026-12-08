@@ -1,0 +1,187 @@
+/* ==========================================================================
+   PRISMA - prisma-base.css   (1 of 3: load this one FIRST)
+   Palette + standard controls: buttons, fields, combo boxes, radios,
+   progress bars, scrollbars, tooltips, dialogs.
+
+   Palette
+     Ink Black         #000814
+     Prussian Blue     #001D3D
+     Regal Navy        #003566
+     School Bus Yellow #FFC300
+     Gold              #FFD60A
+
+   NOTE: no -fx-font-* and no -fx-text-fill on .label on purpose. The Java code
+   sets fonts (bold titles) and text colours (red/green status) itself, and a
+   stylesheet would overwrite them.
+   ========================================================================== */
+
+.root {
+    -fx-font-size: 15px;
+
+    /* palette */
+    -prisma-ink:    #000814;
+    -prisma-prussian: #001D3D;
+    -prisma-navy:   #003566;
+    -prisma-yellow: #FFC300;
+    -prisma-gold:   #FFD60A;
+
+    /* neutrals derived from the palette */
+    -prisma-bg:      #F4F6FA;
+    -prisma-surface: #FFFFFF;
+    -prisma-line:    #DCE4EF;
+    -prisma-muted:   #5B7391;
+    -prisma-tint:    #FFF3BF;   /* light yellow for hover rows */
+
+    /* re-theme JavaFX's built-in (Modena) colours */
+    -fx-base: #EEF2F7;
+    -fx-background: -prisma-bg;
+    -fx-control-inner-background: -prisma-surface;
+    -fx-control-inner-background-alt: #F8FAFD;
+    -fx-text-base-color: -prisma-prussian;
+    -fx-text-background-color: -prisma-prussian;
+    -fx-text-inner-color: -prisma-ink;
+    -fx-accent: -prisma-navy;
+    -fx-focus-color: -prisma-yellow;
+    -fx-faint-focus-color: rgba(255, 195, 0, 0.25);
+    -fx-selection-bar: -prisma-gold;
+    -fx-selection-bar-non-focused: #FFE680;
+    -fx-selection-bar-text: -prisma-ink;
+    -fx-cell-hover-color: -prisma-tint;
+    -fx-box-border: -prisma-line;
+    -fx-background-color: -prisma-bg;
+}
+
+/* ---------- Buttons ---------- */
+.button {
+    -fx-background-color: -prisma-navy;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-text-fill: white;
+    -fx-padding: 9 20 9 20;
+    -fx-cursor: hand;
+}
+.button:hover   { -fx-background-color: -prisma-yellow; -fx-text-fill: -prisma-ink; }
+.button:armed   { -fx-background-color: -prisma-gold;   -fx-text-fill: -prisma-ink; }
+.button:disabled { -fx-opacity: 0.45; -fx-cursor: default; }
+
+/* ---------- Text inputs ---------- */
+.text-field, .password-field {
+    -fx-background-color: -prisma-surface;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-border-color: #C9D3E0;
+    -fx-border-radius: 8;
+    -fx-padding: 8 12 8 12;
+    -fx-prompt-text-fill: #8FA3BC;
+}
+.text-field:focused, .password-field:focused {
+    -fx-border-color: -prisma-yellow;
+    -fx-border-width: 2;
+    -fx-effect: dropshadow(gaussian, rgba(255, 195, 0, 0.35), 8, 0.2, 0, 0);
+}
+
+.text-area {
+    -fx-background-color: #C9D3E0;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-padding: 1;
+}
+.text-area .content {
+    -fx-background-color: -prisma-surface;
+    -fx-background-radius: 7;
+    -fx-padding: 6 8 6 8;
+}
+.text-area:focused { -fx-background-color: -prisma-yellow; -fx-padding: 2; }
+.text-area:focused .content { -fx-background-radius: 6; }
+.text-area .scroll-pane { -fx-background-color: transparent; }
+.text-area .viewport    { -fx-background-color: transparent; }
+
+/* ---------- Combo boxes ---------- */
+.combo-box-base {
+    -fx-background-color: -prisma-surface;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-border-color: #C9D3E0;
+    -fx-border-radius: 8;
+    -fx-cursor: hand;
+}
+.combo-box-base:focused, .combo-box-base:showing {
+    -fx-border-color: -prisma-yellow;
+    -fx-border-width: 2;
+}
+.combo-box-base > .arrow-button { -fx-background-color: transparent; -fx-padding: 0 10 0 6; }
+.combo-box-base > .arrow-button > .arrow { -fx-background-color: -prisma-navy; }
+.combo-box-base > .list-cell { -fx-background-color: transparent; -fx-padding: 6 8 6 10; }
+
+/* popup list: hex values (the popup is its own window) */
+.combo-box-popup > .list-view {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #C9D3E0;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-effect: dropshadow(gaussian, rgba(0, 29, 61, 0.18), 12, 0, 0, 3);
+}
+.combo-box-popup .list-cell { -fx-padding: 8 12 8 12; -fx-text-fill: #001D3D; }
+.combo-box-popup .list-cell:filled:hover    { -fx-background-color: #FFF3BF; -fx-text-fill: #000814; }
+.combo-box-popup .list-cell:filled:selected { -fx-background-color: #FFD60A; -fx-text-fill: #000814; }
+
+/* ---------- Radio buttons ---------- */
+.radio-button .radio {
+    -fx-background-color: -prisma-navy, white;
+    -fx-background-insets: 0, 2;
+    -fx-background-radius: 1em;
+    -fx-padding: 0.3em;
+}
+.radio-button:focused .radio { -fx-background-color: -prisma-yellow, -prisma-navy, white; -fx-background-insets: -2, 0, 2; }
+.radio-button .dot { -fx-background-color: transparent; }
+.radio-button:selected .dot { -fx-background-color: -prisma-navy; }
+.radio-button > .radio { -fx-cursor: hand; }
+
+/* ---------- Progress bars ---------- */
+.progress-bar > .track {
+    -fx-background-color: #DCE4EF;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6;
+}
+.progress-bar { -fx-pref-height: 16px; }
+.progress-bar > .bar {
+    -fx-background-color: -prisma-navy;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6;
+    -fx-padding: 0.35em;
+}
+
+/* ---------- Scroll bars / scroll panes ---------- */
+.scroll-pane { -fx-background-color: transparent; -fx-padding: 0; }
+.scroll-pane > .viewport { -fx-background-color: transparent; }
+.scroll-pane > .corner   { -fx-background-color: transparent; }
+
+.scroll-bar { -fx-background-color: transparent; }
+.scroll-bar > .track, .scroll-bar > .track-background { -fx-background-color: transparent; -fx-border-color: transparent; }
+.scroll-bar > .increment-button, .scroll-bar > .decrement-button { -fx-padding: 0; -fx-background-color: transparent; }
+.scroll-bar > .increment-button > .increment-arrow,
+.scroll-bar > .decrement-button > .decrement-arrow { -fx-shape: " "; -fx-padding: 0; }
+.scroll-bar:vertical   > .increment-button, .scroll-bar:vertical   > .decrement-button { -fx-pref-width: 0; }
+.scroll-bar:horizontal > .increment-button, .scroll-bar:horizontal > .decrement-button { -fx-pref-height: 0; }
+.scroll-bar > .thumb {
+    -fx-background-color: #B7C4D6;
+    -fx-background-insets: 2;
+    -fx-background-radius: 8;
+}
+.scroll-bar > .thumb:hover   { -fx-background-color: -prisma-navy; }
+.scroll-bar > .thumb:pressed { -fx-background-color: -prisma-prussian; }
+
+/* ---------- Tooltip (hex: popup window) ---------- */
+.tooltip {
+    -fx-background-color: #001D3D;
+    -fx-text-fill: white;
+    -fx-background-radius: 6;
+    -fx-padding: 6 10 6 10;
+}
+
+/* ---------- Dialogs / Alerts (only styled if the dialog gets the stylesheet) ---------- */
+.dialog-pane { -fx-background-color: white; }
+.dialog-pane > .content.label { -fx-padding: 16 20 8 20; }
+.dialog-pane > .header-panel { -fx-background-color: -prisma-prussian; }
+.dialog-pane > .header-panel .label { -fx-text-fill: white; }
+.dialog-pane > .button-bar > .container { -fx-background-color: -prisma-bg; }

@@ -1,0 +1,108 @@
+/* ==========================================================================
+   PRISMA - prisma-data.css   (3 of 3)
+   Tables, tabs, lists and charts (Students, Results & Analysis, Reports,
+   Settings, My Progress, Misconceptions pie chart).
+   ========================================================================== */
+
+/* ---------- Tables ---------- */
+.table-view {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: -prisma-line;
+    -fx-border-radius: 10;
+    -fx-padding: 0;
+    -fx-effect: dropshadow(gaussian, rgba(0, 29, 61, 0.06), 10, 0, 0, 2);
+}
+.table-view .column-header-background { -fx-background-color: -prisma-prussian; -fx-background-radius: 10 10 0 0; }
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: transparent;
+    -fx-size: 42;
+    -fx-border-color: transparent -prisma-navy transparent transparent;
+}
+.table-view .column-header .label { -fx-text-fill: white; -fx-alignment: CENTER_LEFT; -fx-padding: 0 8 0 8; }
+.table-view .column-header .arrow, .table-view .column-header .sort-order-dots-container { -fx-background-color: -prisma-yellow; }
+.table-view .table-row-cell {
+    -fx-background-color: white;
+    -fx-border-color: transparent transparent #EEF2F7 transparent;
+    -fx-cell-size: 40;
+}
+.table-view .table-row-cell:odd { -fx-background-color: #F8FAFD; }
+.table-view .table-row-cell:filled:hover { -fx-background-color: -prisma-tint; }
+.table-view .table-row-cell:filled:selected,
+.table-view .table-row-cell:filled:selected:focused { -fx-background-color: -prisma-gold; }
+.table-view .table-cell { -fx-text-fill: -prisma-prussian; -fx-padding: 0 8 0 8; -fx-alignment: CENTER_LEFT; -fx-border-color: transparent; }
+.table-view .table-row-cell:filled:selected .table-cell { -fx-text-fill: -prisma-ink; }
+.table-view .placeholder .label { -fx-text-fill: -prisma-muted; }
+
+/* ---------- Lists (question list in Create Assessment) ---------- */
+.list-view {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: -prisma-line;
+    -fx-border-radius: 8;
+}
+.list-cell { -fx-padding: 8 12 8 12; -fx-text-fill: -prisma-prussian; }
+.list-cell:odd  { -fx-background-color: #F8FAFD; }
+.list-cell:even { -fx-background-color: white; }
+.list-cell:filled:hover { -fx-background-color: -prisma-tint; }
+.list-cell:filled:selected, .list-cell:filled:selected:focused { -fx-background-color: -prisma-gold; -fx-text-fill: -prisma-ink; }
+
+/* ---------- Tabs (Results & Analysis, Settings) ---------- */
+.tab-pane { -fx-tab-min-height: 38; }
+.tab-pane > .tab-header-area > .headers-region > .tab {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-border-color: transparent;
+    -fx-padding: 4 18 4 18;
+}
+.tab-pane > .tab-header-area > .headers-region > .tab .tab-label { -fx-text-fill: -prisma-muted; }
+.tab-pane > .tab-header-area > .headers-region > .tab:hover .tab-label { -fx-text-fill: -prisma-navy; }
+.tab-pane > .tab-header-area > .headers-region > .tab:selected {
+    -fx-border-color: transparent transparent -prisma-yellow transparent;
+    -fx-border-width: 0 0 4 0;
+}
+.tab-pane > .tab-header-area > .headers-region > .tab:selected .tab-label { -fx-text-fill: -prisma-prussian; }
+.tab-pane > .tab-header-area > .tab-header-background { -fx-background-color: transparent; -fx-border-color: transparent transparent -prisma-line transparent; }
+.tab-pane > .tab-content-area { -fx-background-color: transparent; -fx-padding: 12 0 0 0; }
+.tab-pane > .tab-header-area > .control-buttons-tab > .container > .tab-down-button > .arrow { -fx-background-color: -prisma-navy; }
+
+/* ---------- Charts ---------- */
+.chart { -fx-background-color: transparent; }
+.chart-title { -fx-text-fill: -prisma-prussian; -fx-font-weight: bold; }
+.chart-content { -fx-padding: 6; }
+.chart-plot-background { -fx-background-color: transparent; }
+.chart-vertical-grid-lines, .chart-horizontal-grid-lines { -fx-stroke: #E6ECF4; }
+.chart-alternative-row-fill, .chart-alternative-column-fill { -fx-fill: transparent; -fx-stroke: transparent; }
+.axis { -fx-tick-label-fill: -prisma-navy; }
+.axis-label { -fx-text-fill: -prisma-muted; }
+.axis-tick-mark, .axis-minor-tick-mark, .axis { -fx-stroke: #B7C4D6; }
+
+/* bar chart: Most Common Misconceptions */
+.default-color0.chart-bar { -fx-bar-fill: #003566; }
+.bar-chart .default-color0.chart-bar:hover { -fx-bar-fill: #FFC300; }
+
+/* line chart: Score Over Time */
+.default-color0.chart-series-line { -fx-stroke: #003566; -fx-stroke-width: 3px; }
+.default-color0.chart-line-symbol  { -fx-background-color: #003566, #FFC300; }
+
+/* pie chart: Misconceptions Overview (palette first, then tints of it) */
+.default-color0.chart-pie { -fx-pie-color: #003566; }
+.default-color1.chart-pie { -fx-pie-color: #FFC300; }
+.default-color2.chart-pie { -fx-pie-color: #001D3D; }
+.default-color3.chart-pie { -fx-pie-color: #FFD60A; }
+.default-color4.chart-pie { -fx-pie-color: #3D6A99; }
+.default-color5.chart-pie { -fx-pie-color: #8FB0D1; }
+.default-color6.chart-pie { -fx-pie-color: #000814; }
+.default-color7.chart-pie { -fx-pie-color: #CBD7E6; }
+.chart-pie { -fx-border-color: white; }
+.chart-pie-label { -fx-fill: -prisma-prussian; }
+.chart-pie-label-line { -fx-stroke: #B7C4D6; }
+.chart-legend { -fx-background-color: transparent; }
+.chart-legend-item { -fx-text-fill: -prisma-prussian; }
+.default-color0.chart-legend-item .chart-legend-item-symbol { -fx-background-color: #003566; }
+.default-color1.chart-legend-item .chart-legend-item-symbol { -fx-background-color: #FFC300; }
+.default-color2.chart-legend-item .chart-legend-item-symbol { -fx-background-color: #001D3D; }
+.default-color3.chart-legend-item .chart-legend-item-symbol { -fx-background-color: #FFD60A; }
+.default-color4.chart-legend-item .chart-legend-item-symbol { -fx-background-color: #3D6A99; }
+.default-color5.chart-legend-item .chart-legend-item-symbol { -fx-background-color: #8FB0D1; }
