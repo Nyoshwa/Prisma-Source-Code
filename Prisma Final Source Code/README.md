@@ -121,7 +121,7 @@ The included data files contain sample accounts you can use to try the system. O
 
 | Role | Username | Password |
 |---|---|---|
-| Teacher (Faculty) | `maxil` | `12345` |
+| Teacher (Faculty) | `max` | `12345` |
 | Student | `esmi` | `12345` |
 
 Other sample accounts are in `RegisteredAccount.txt` (format: `username,password,role`). New students must register with a Student ID that a teacher has already added in the Students screen.
